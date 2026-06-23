@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: tg-render-proxy
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server:app --workers 1 --threads 4 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: PROXY_SECRET
+        generateValue: true
+        comment: "Optional secret for X-Proxy-Secret header"
